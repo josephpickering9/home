@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Home" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon.png" />
+    <title>Home</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Hand-written ES5: shows script errors on the panel itself. -->
+    <script>
+      window.onerror = function (message, source, line) {
+        var box = document.createElement('div')
+        box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;padding:8px;background:#db4437;color:#fff;font:14px monospace'
+        box.appendChild(document.createTextNode(message + ' (' + source + ':' + line + ')'))
+        document.body.appendChild(box)
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

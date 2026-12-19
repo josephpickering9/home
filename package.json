@@ -1,0 +1,28 @@
+{
+  "name": "home-wall-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vue-tsc --noEmit && vite build && node scripts/check-es5.mjs",
+    "check": "node scripts/check-es5.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "vue": "^2.7.16"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "@vitejs/plugin-vue2": "^2.3.4",
+    "acorn": "^8.19.2",
+    "es-check": "^9.9.2",
+    "terser": "^5.51.4",
+    "typescript": "~5.9",
+    "vite": "^7.3.8",
+    "vue-tsc": "~2.2"
+  }
+}
