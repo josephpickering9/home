@@ -25,36 +25,38 @@ export interface SectionConfig {
   cards: CardConfig[]
 }
 
+/** Shown beside the clock. Set to '' to hide it. */
+export const weatherEntity: string = 'weather.forecast_home'
+
 export const sections: SectionConfig[] = [
   {
     title: 'Lights',
     cards: [
-      { type: 'light', entity: 'light.living_room', name: 'Living room', icon: 'mdi:sofa' },
-      { type: 'light', entity: 'light.kitchen', name: 'Kitchen', icon: 'mdi:ceiling-light' },
-      { type: 'light', entity: 'light.bedroom', name: 'Bedroom', icon: 'mdi:bed' },
-      { type: 'light', entity: 'light.hallway', name: 'Hallway' },
+      { type: 'light', entity: 'light.signify_netherlands_b_v_lca006', name: 'Living room lamp', icon: 'mdi:floor-lamp' },
+      { type: 'light', entity: 'light.bedroom_light', name: 'Bedroom', icon: 'mdi:bed' },
+      { type: 'light', entity: 'light.spare_bedroom_light', name: 'Spare bedroom' },
     ],
   },
   {
-    title: 'Heating',
+    title: 'Plugs and radio',
     cards: [
-      { type: 'climate', entity: 'climate.living_room', name: 'Living room' },
-      { type: 'climate', entity: 'climate.bedroom', name: 'Bedroom' },
+      // The light card toggles switches too.
+      { type: 'light', entity: 'switch.desk_plug', name: 'Desk', icon: 'mdi:desk' },
+      { type: 'light', entity: 'switch.speakers_plug', name: 'Speakers', icon: 'mdi:speaker' },
+      { type: 'light', entity: 'switch.hallway_smart_plug', name: 'Hallway plug', icon: 'mdi:power-socket-uk' },
+      { type: 'button', entity: 'automation.play_bbc_radio_6_music', name: '6 Music', icon: 'mdi:radio' },
+    ],
+  },
+  {
+    title: 'Temperature',
+    cards: [
       {
         type: 'sensor',
-        entity: 'sensor.outside_temperature',
-        humidityEntity: 'sensor.outside_humidity',
-        name: 'Outside',
+        entity: 'sensor.living_room_temperature_temperature',
+        humidityEntity: 'sensor.living_room_temperature_humidity',
+        name: 'Living room',
       },
-      { type: 'sensor', entity: 'sensor.bathroom_humidity', name: 'Bathroom' },
-    ],
-  },
-  {
-    title: 'Actions',
-    cards: [
-      { type: 'button', entity: 'scene.movie_night', name: 'Movie night', icon: 'mdi:movie-open' },
-      { type: 'button', entity: 'scene.good_night', name: 'Good night', icon: 'mdi:weather-night' },
-      { type: 'button', entity: 'script.all_lights_off', name: 'All off', icon: 'mdi:power' },
+      { type: 'sensor', entity: 'sensor.hallway_motion_sensor_temperature', name: 'Hallway' },
     ],
   },
 ]

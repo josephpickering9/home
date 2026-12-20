@@ -1,5 +1,5 @@
 import Vue from 'vue'
-import { sections } from '../dashboard.config'
+import { sections, weatherEntity } from '../dashboard.config'
 import { HaClient, type ConnectionStatus, type HassEntity } from './client'
 
 interface Store {
@@ -15,14 +15,18 @@ interface Store {
 // stored one costs memory and reactivity overhead on the iPad.
 const watched: { [entityId: string]: true } = {}
 const states: Store['states'] = {}
+function watch(id: string): void {
+  watched[id] = true
+  states[id] = null
+}
+
+if (weatherEntity) watch(weatherEntity)
+
 sections.forEach((section) =>
   section.cards.forEach((card) => {
     const ids = [card.entity]
     if (card.type === 'sensor' && card.humidityEntity) ids.push(card.humidityEntity)
-    ids.forEach((id) => {
-      watched[id] = true
-      states[id] = null
-    })
+    ids.forEach(watch)
   }),
 )
 

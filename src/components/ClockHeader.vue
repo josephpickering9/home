@@ -1,12 +1,16 @@
 <template>
   <div class="header">
-    <div class="clock">{{ time }}</div>
-    <div class="date">{{ date }}</div>
+    <div>
+      <div class="clock">{{ time }}</div>
+      <div class="date">{{ date }}</div>
+    </div>
+    <WeatherSummary />
   </div>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
+import WeatherSummary from './WeatherSummary.vue'
 
 // iOS 9 has no Intl API, so dates are formatted by hand.
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
