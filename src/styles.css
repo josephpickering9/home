@@ -234,6 +234,11 @@ h2 {
   align-items: center;
 }
 
+.media .card-head .head-text {
+  -webkit-flex: 1;
+  flex: 1;
+}
+
 .head-icon {
   font-size: 28px;
   margin-right: 10px;
@@ -282,6 +287,136 @@ h2 {
 
 .target.unsent {
   color: #03a9f4;
+}
+
+.light {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  text-align: center;
+  font-size: 24px;
+  color: #9b9b9b;
+  cursor: pointer;
+}
+
+.corner.pressed {
+  color: #ffffff;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.dialog {
+  position: relative;
+  width: 360px;
+  padding: 16px;
+  text-align: center;
+  background: #1c1c1c;
+  border: 1px solid #383838;
+  border-radius: 12px;
+}
+
+.dialog-title {
+  font-size: 22px;
+}
+
+.levels,
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.levels {
+  margin: 12px 0;
+}
+
+.slider {
+  position: relative;
+  height: 64px;
+  margin: 12px 5px 0;
+  overflow: hidden;
+  background: #2c2c2c;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.slider-fill {
+  height: 64px;
+  background: #b38600;
+}
+
+.slider-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  line-height: 64px;
+  font-size: 22px;
+}
+
+.level {
+  width: 98px;
+  height: 64px;
+  margin: 4px 5px;
+  line-height: 62px;
+  font-size: 20px;
+  border: 1px solid #484848;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.level.selected {
+  border-color: #ffc107;
+  color: #ffc107;
+}
+
+.level.pressed {
+  background: #2c2c2c;
+}
+
+.track {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.media-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.volume {
+  font-size: 18px;
 }
 
 .toast {

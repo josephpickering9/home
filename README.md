@@ -46,6 +46,7 @@ are placeholders; find yours under **Developer Tools > States**.
 | `climate` | thermostats and radiator valves | `step` |
 | `sensor` | temperature, humidity, other readouts | `humidityEntity` |
 | `button` | scenes, scripts, buttons, automations | |
+| `media` | speakers and other media players | |
 
 ## Develop
 

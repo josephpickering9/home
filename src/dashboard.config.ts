@@ -14,11 +14,14 @@ export type ClimateCardConfig = BaseCard & { type: 'climate'; step?: number }
 export type SensorCardConfig = BaseCard & { type: 'sensor'; humidityEntity?: string }
 export type ButtonCardConfig = BaseCard & { type: 'button' }
 
+export type MediaCardConfig = BaseCard & { type: 'media' }
+
 export type CardConfig =
   | LightCardConfig
   | ClimateCardConfig
   | SensorCardConfig
   | ButtonCardConfig
+  | MediaCardConfig
 
 export interface SectionConfig {
   title: string
@@ -48,7 +51,7 @@ export const sections: SectionConfig[] = [
     ],
   },
   {
-    title: 'Temperature',
+    title: 'Temperature and speakers',
     cards: [
       {
         type: 'sensor',
@@ -57,6 +60,8 @@ export const sections: SectionConfig[] = [
         name: 'Living room',
       },
       { type: 'sensor', entity: 'sensor.hallway_motion_sensor_temperature', name: 'Hallway' },
+      { type: 'media', entity: 'media_player.living_room_speaker', name: 'Living room' },
+      { type: 'media', entity: 'media_player.bedroom_google_home', name: 'Bedroom' },
     ],
   },
 ]

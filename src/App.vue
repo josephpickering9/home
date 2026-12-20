@@ -28,6 +28,7 @@ import ButtonCard from './components/ButtonCard.vue'
 import ClimateCard from './components/ClimateCard.vue'
 import ClockHeader from './components/ClockHeader.vue'
 import LightCard from './components/LightCard.vue'
+import MediaCard from './components/MediaCard.vue'
 import SensorCard from './components/SensorCard.vue'
 import { sections, type CardConfig } from './dashboard.config'
 import { store } from './ha/store'
@@ -38,6 +39,7 @@ const components: Record<CardConfig['type'], Component> = {
   climate: ClimateCard,
   sensor: SensorCard,
   button: ButtonCard,
+  media: MediaCard,
 }
 
 const banner = computed(() => {
