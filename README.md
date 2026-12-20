@@ -1,7 +1,14 @@
 # Wall dashboard
 
-A small Home Assistant dashboard for an iPad 3 on iOS 9.3.5, which can't load
-the official frontend. Vue 2.7 and TypeScript, built to ES5, served by Home
+I wanted to use an old iPad 3 running iOS 9.3.5 with Home Assistant, but it
+couldn't run the Home Assistant website. This project is a lightweight version
+that it can run.
+
+![The dashboard on an iPad-sized screen, with a clock and weather above cards for lights, plugs, temperatures and speakers](docs/screenshot.png)
+
+*Shown with sample data.*
+
+It's built with Vue 2.7 and TypeScript, compiled to ES5, and served by Home
 Assistant from `config/www/dashboard/`.
 
 ## Setup
@@ -38,7 +45,7 @@ cp .env.example .env    # then fill it in
 ### Choose your cards
 
 Edit [`src/dashboard.config.ts`](src/dashboard.config.ts). The entity IDs there
-are placeholders; find yours under **Developer Tools > States**.
+are mine; find yours under **Developer Tools > States**.
 
 | Type | Use for | Extra options |
 |---|---|---|
