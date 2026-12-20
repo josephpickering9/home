@@ -26,6 +26,18 @@ cp .env.example .env    # then fill it in
 | `VITE_HA_TOKEN` | Long-lived access token (below). |
 | `DEPLOY_PATH` | e.g. `/Volumes/config/www/dashboard`. |
 
+### Find your Home Assistant address
+
+`<ha-ip>` in this README means the IP address of the machine running Home
+Assistant, for example `192.168.1.10`. Don't copy the example; yours will
+differ. To find it, either:
+
+- in Home Assistant, open **Settings > System > Network**, or
+- look for the Pi in your router's list of connected devices.
+
+Check it by opening `http://<ha-ip>:8123` in a browser. Reserve the address for
+the Pi in your router, so it doesn't change and leave the panel disconnected.
+
 ### Make a long-lived access token
 
 1. Optional but recommended: under **Settings > People > Users**, add a
